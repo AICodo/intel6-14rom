@@ -157,7 +157,7 @@ Run the modified script to synthesize the 88-in-1 ROM file.
 
 ①、设置物理机bios核显建议为64m,最大只能320M（配合x-igd-gms=0x10参数使用）
 
-②、设置虚拟机类型为linux，这个很重要！
+②、设置虚拟机类型为linux，这个很重要！从而避免虚拟机跑着跑着内部错误。
 
 ③、参数x-igd-gms=0x2改为0x8 或者 0x10，最大只能0x10，qemu9版本以下超过就要报错 Unsupported IGD GMS value 0x11，最新的qemu9版本不作限制了，可以到0xf0也就是5120M 5G核显了 对应 源码if (gms < 0xf0) {return gms * 32 * MiB;} 
 
@@ -170,6 +170,11 @@ EfiRom.exe -e 12-n100.efi IgdAssignmentDxe.efi PlatformGOPPolicy.efi -f 0x8086 -
 
 EfiRom.exe -e IntelGopDriver.efi IgdAssignmentDxe.efi PlatformGOPPolicy.efi -f 0x8086 -i 0xffff -o 6-14-qemu10.rom
 这样生成你自己处理器的单独rom后你进行测试 IntelGopDriver.efi你通过提取你物理机bios或者下载的官网bios然后用ubu软件或者mmtool软件进行提取而来。， 0xffff改不改成对应的id无所谓。详见4.5 IntelGopDriver.efi如何得来以及怎么提取出来的。
+
+⑤、args: -cpu host,host-phys-bits=true,guest-phys-bits=39 如果你的物理机的bits只有39，设置guest-phys-bits=39参数可以解决 warning: vfio_container_dma_map(0x55fab36ce610, 0x380010000000, 0x108000, 0x7fd336000000) = -22 (Invalid argument) 这种警告问题，从而避免虚拟机跑着跑着内部错误（尤其是机型设置为win10 win11后内部错误频繁）
+
+echo $(( ((0x$(cat /sys/devices/virtual/iommu/dmar0/intel-iommu/cap) & 0x3F0000) >> 16) + 1 ))
+可以查询你的iommu寻址位数是不是39。QEMU [docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt).
 
 4.5、IntelGopDriver.efi如何得来
 
