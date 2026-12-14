@@ -171,7 +171,7 @@ EfiRom.exe -e 12-n100.efi IgdAssignmentDxe.efi PlatformGOPPolicy.efi -f 0x8086 -
 EfiRom.exe -e IntelGopDriver.efi IgdAssignmentDxe.efi PlatformGOPPolicy.efi -f 0x8086 -i 0xffff -o 6-14-qemu10.rom
 这样生成你自己处理器的单独rom后你进行测试 IntelGopDriver.efi你通过提取你物理机bios或者下载的官网bios然后用ubu软件或者mmtool软件进行提取而来。， 0xffff改不改成对应的id无所谓。详见4.5 IntelGopDriver.efi如何得来以及怎么提取出来的。
 
-⑤、args: -cpu host,host-phys-bits=true,guest-phys-bits=39 如果你的物理机的bits只有39，设置guest-phys-bits=39参数可以解决 warning: vfio_container_dma_map(0x55fab36ce610, 0x380010000000, 0x108000, 0x7fd336000000) = -22 (Invalid argument) 这种警告问题，从而避免虚拟机跑着跑着内部错误（尤其是机型设置为win10 win11后内部错误频繁）
+⑤、args: -cpu host,host-phys-bits=true,guest-phys-bits=39 如果你的物理机的bits只有39，设置guest-phys-bits=39参数可以解决 warning: vfio_container_dma_map(0x55fab36ce610, 0x380010000000, 0x108000, 0x7fd336000000) = -22 (Invalid argument) 这种警告问题，从而彻底避免虚拟机跑着跑着内部错误（尤其是机型设置为win10 win11后内部错误频繁）
 
 ``echo $(( ((0x$(cat /sys/devices/virtual/iommu/dmar0/intel-iommu/cap) & 0x3F0000) >> 16) + 1 )) ``
 
