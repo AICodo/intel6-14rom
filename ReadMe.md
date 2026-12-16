@@ -126,6 +126,15 @@ machine: pc-i440fx-10.0
 
 当然unraid也可以使用6-14-qemu10.rom unraid also can use 6-14-qemu10.rom
 
+！！qemu10及以上可以使用精简参数（i440fx机型，默认qemu就有开机画面）：
+
+args: -set device.hostpci0.romfile=ultra-1-2-qemu10.rom -set device.hostpci0.addr=02.0 -set device.hostpci0.x-igd-lpc=on
+
+！！qemu10及以上可以使用精简参数（q35机型，不用修改版的qemu开机没bios画面）：
+
+args: -set device.hostpci0.romfile=ultra-1-2-qemu10.rom -set device.hostpci0.bus=pcie.0 -set device.hostpci0.addr=0x02.0 -set device.hostpci0.x-igd-lpc=on
+
+
 参数解释Parameter Explanation：
 
 1⃣️x-igd-opregion=on：实现物理输出，它是实验性的（x代表experimental实验性的，官方不支持就一直是实验性）（The x-igd-opregion property exposes opregion (VBT included) to guest driver so that the guest driver could parse display connector information from. This property mandatory for the Windows VM to enable display output.）
