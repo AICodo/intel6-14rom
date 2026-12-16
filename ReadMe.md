@@ -128,11 +128,11 @@ machine: pc-i440fx-10.0
 
 ！！qemu10及以上可以使用精简参数（i440fx机型，默认qemu就有开机画面）：
 
-args: -set device.hostpci0.romfile=ultra-1-2-qemu10.rom -set device.hostpci0.addr=02.0 -set device.hostpci0.x-igd-lpc=on
+args: -set device.hostpci0.romfile=6-14-qemu10.rom -set device.hostpci0.addr=02.0 -set device.hostpci0.x-igd-lpc=on
 
 ！！qemu10及以上可以使用精简参数（q35机型，不用修改版的qemu开机没bios画面）：
 
-args: -set device.hostpci0.romfile=ultra-1-2-qemu10.rom -set device.hostpci0.bus=pcie.0 -set device.hostpci0.addr=0x02.0 -set device.hostpci0.x-igd-lpc=on
+args: -set device.hostpci0.romfile=6-14-qemu10.rom -set device.hostpci0.bus=pcie.0 -set device.hostpci0.addr=0x02.0 -set device.hostpci0.x-igd-lpc=on
 
 
 参数解释Parameter Explanation：
